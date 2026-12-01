@@ -41,7 +41,7 @@ jobs:
           path: dist/MatirDoctor.exe
           if-no-files-found: warn
 
-  build-android-apk:
+ build-android-apk:
     name: Build Android (.apk)
     runs-on: ubuntu-latest
 
@@ -59,6 +59,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Install Flutter SDK
+        run: |
+          git clone https://github.com/flutter/flutter.git -b stable --depth 1 $HOME/flutter
+          echo "$HOME/flutter/bin" >> $GITHUB_PATH
+          flutter --version
+
       - name: Syntax check
         run: |
           python -m py_compile app.py
@@ -72,4 +78,5 @@ jobs:
         with:
           name: matir-doctor-android-apk
           path: build/apk/*.apk
+          if-no-files-found: warn/*.apk
           if-no-files-found: warn
