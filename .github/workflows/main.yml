@@ -2,9 +2,9 @@ name: Build Windows EXE & Android APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -41,7 +41,7 @@ jobs:
           path: dist/MatirDoctor.exe
           if-no-files-found: warn
 
- build-android-apk:
+  build-android-apk:
     name: Build Android (.apk)
     runs-on: ubuntu-latest
 
@@ -78,5 +78,4 @@ jobs:
         with:
           name: matir-doctor-android-apk
           path: build/apk/*.apk
-          if-no-files-found: warn/*.apk
           if-no-files-found: warn
