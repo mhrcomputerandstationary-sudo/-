@@ -79,3 +79,17 @@ jobs:
           name: matir-doctor-android-apk
           path: build/apk/*.apk
           if-no-files-found: warn
+      - name: Install Flutter SDK
+        run: |
+          git clone https://github.com/flutter/flutter.git -b stable --depth 1 $HOME/flutter
+          echo "$HOME/flutter/bin" >> $GITHUB_PATH
+          $HOME/flutter/bin/flutter --version
+
+      - name: Syntax check
+        run: |
+          python -m py_compile app.py
+
+      - name: Build Android APK (.apk)
+        run: |
+          export PATH="$HOME/flutter/bin:$PATH"
+          flet build apk --project "MatirDoctor" --org "com.matirdoctor.app"
